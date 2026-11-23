@@ -1,0 +1,8 @@
+# Runtime dependencies, pinned. After a clean install run `pip freeze > requirements.lock`
+# and commit it so Track A and Track B build from identical versions.
+numpy==2.1.3
+scipy==1.14.1
+pandas==2.2.3
+scikit-learn==1.5.2
+joblib==1.4.2
+streamlit==1.40.2

@@ -1,0 +1,1249 @@
+{
+  "created_utc": "2026-11-22T13:55:52+00:00",
+  "package_version": "1.0.0",
+  "python": "3.12.6",
+  "sklearn": "1.5.2",
+  "git_sha": "unknown",
+  "selected_variant": "svm_wordchar",
+  "selection_rule": "highest validation spam recall at the false-positive cap (candidates exclude ablations)",
+  "threshold": 0.3,
+  "max_fpr": 0.005,
+  "seed": 42,
+  "n_boot": 1000,
+  "hyperparameter": 1.0,
+  "data": {
+    "source": "https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip",
+    "file": "SMSSpamCollection",
+    "sha256": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
+    "n_raw": 5574,
+    "n_conflicting_keys": 0,
+    "n_exact_duplicates_removed": 415,
+    "n_unique": 5159,
+    "n_spam": 642,
+    "n_ham": 4517,
+    "spam_rate": 0.12444272145764683,
+    "licence": "CC BY 4.0",
+    "synthetic": false,
+    "splits": {
+      "train": {
+        "n": 3095,
+        "spam_rate": 0.12439418416801293
+      },
+      "val": {
+        "n": 1032,
+        "spam_rate": 0.125
+      },
+      "test": {
+        "n": 1032,
+        "spam_rate": 0.12403100775193798
+      }
+    }
+  },
+  "leakage": {
+    "train_val_overlap": 0,
+    "train_test_overlap": 0,
+    "val_test_overlap": 0,
+    "test_near_duplicate_fraction": 0.041666666666666664,
+    "length_only_roc_auc": 0.8717975751186083
+  },
+  "variants": {
+    "nb_word": {
+      "baseline": true,
+      "ablation": false,
+      "threshold": 0.38713032461947366,
+      "hyperparameter": 0.03,
+      "val_metrics": {
+        "precision": 0.967741935483871,
+        "recall": 0.9302325581395349,
+        "f1": 0.9486166007905139,
+        "fpr": 0.004429678848283499,
+        "roc_auc": 0.9926858791109737,
+        "pr_auc": 0.9818262394596975,
+        "brier": 0.00932640551191386,
+        "ece": 0.005838459108826277,
+        "tp": 120,
+        "fp": 4,
+        "fn": 9,
+        "tn": 899
+      },
+      "test_metrics": {
+        "precision": 0.952755905511811,
+        "recall": 0.9453125,
+        "f1": 0.9490196078431371,
+        "fpr": 0.00663716814159292,
+        "roc_auc": 0.9877540790929203,
+        "pr_auc": 0.9707859702496368,
+        "brier": 0.010503322022642423,
+        "ece": 0.0049475429634162835,
+        "tp": 121,
+        "fp": 6,
+        "fn": 7,
+        "tn": 898
+      },
+      "test_ci": {
+        "precision": [
+          0.9114846713021492,
+          0.9846183206106871
+        ],
+        "recall": [
+          0.9037037037037037,
+          0.982612443778111
+        ],
+        "f1": [
+          0.9177463712757832,
+          0.9746862035953622
+        ],
+        "fpr": [
+          0.0021953295010302925,
+          0.012128228811476108
+        ],
+        "roc_auc": [
+          0.973008507542603,
+          0.997332754763153
+        ],
+        "pr_auc": [
+          0.9431163219372163,
+          0.9906439777382274
+        ],
+        "brier": [
+          0.005614692103476658,
+          0.016348058804566547
+        ],
+        "ece": [
+          0.0041444606369956645,
+          0.012329526797979093
+        ]
+      },
+      "robustness": [
+        {
+          "attack": "leetspeak",
+          "mode": "random",
+          "recall_clean": 0.9453125,
+          "recall_attacked": 0.9453125,
+          "attack_success_rate": 0.0,
+          "asr_ci": [
+            0.0,
+            0.03077179401737882
+          ],
+          "n_detected_clean": 121
+        },
+        {
+          "attack": "leetspeak",
+          "mode": "targeted",
+          "recall_clean": 0.9453125,
+          "recall_attacked": 0.9296875,
+          "attack_success_rate": 0.01652892561983471,
+          "asr_ci": [
+            0.004544498317862633,
+            0.058267897550181344
+          ],
+          "n_detected_clean": 121
+        },
+        {
+          "attack": "homoglyph",
+          "mode": "random",
+          "recall_clean": 0.9453125,
+          "recall_attacked": 0.9453125,
+          "attack_success_rate": 0.0,
+          "asr_ci": [
+            0.0,
+            0.03077179401737882
+          ],
+          "n_detected_clean": 121
+        },
+        {
+          "attack": "homoglyph",
+          "mode": "targeted",
+          "recall_clean": 0.9453125,
+          "recall_attacked": 0.9453125,
+          "attack_success_rate": 0.0,
+          "asr_ci": [
+            0.0,
+            0.03077179401737882
+          ],
+          "n_detected_clean": 121
+        },
+        {
+          "attack": "dot_split",
+          "mode": "random",
+          "recall_clean": 0.9453125,
+          "recall_attacked": 0.9453125,
+          "attack_success_rate": 0.0,
+          "asr_ci": [
+            0.0,
+            0.03077179401737882
+          ],
+          "n_detected_clean": 121
+        },
+        {
+          "attack": "dot_split",
+          "mode": "targeted",
+          "recall_clean": 0.9453125,
+          "recall_attacked": 0.9453125,
+          "attack_success_rate": 0.0,
+          "asr_ci": [
+            0.0,
+            0.03077179401737882
+          ],
+          "n_detected_clean": 121
+        },
+        {
+          "attack": "zero_width",
+          "mode": "random",
+          "recall_clean": 0.9453125,
+          "recall_attacked": 0.9453125,
+          "attack_success_rate": 0.0,
+          "asr_ci": [
+            0.0,
+            0.03077179401737882
+          ],
+          "n_detected_clean": 121
+        },
+        {
+          "attack": "zero_width",
+          "mode": "targeted",
+          "recall_clean": 0.9453125,
+          "recall_attacked": 0.9453125,
+          "attack_success_rate": 0.0,
+          "asr_ci": [
+            0.0,
+            0.03077179401737882
+          ],
+          "n_detected_clean": 121
+        },
+        {
+          "attack": "typo",
+          "mode": "random",
+          "recall_clean": 0.9453125,
+          "recall_attacked": 0.90625,
+          "attack_success_rate": 0.04132231404958678,
+          "asr_ci": [
+            0.01777722390103202,
+            0.0930960747430097
+          ],
+          "n_detected_clean": 121
+        },
+        {
+          "attack": "typo",
+          "mode": "targeted",
+          "recall_clean": 0.9453125,
+          "recall_attacked": 0.890625,
+          "attack_success_rate": 0.05785123966942149,
+          "asr_ci": [
+            0.02830239313891006,
+            0.11461150735579681
+          ],
+          "n_detected_clean": 121
+        },
+        {
+          "attack": "pad_benign",
+          "mode": "append",
+          "recall_clean": 0.9453125,
+          "recall_attacked": 0.8125,
+          "attack_success_rate": 0.14049586776859505,
+          "asr_ci": [
+            0.08960457234643845,
+            0.21351233740159423
+          ],
+          "n_detected_clean": 121
+        }
+      ]
+    },
+    "svm_word": {
+      "baseline": false,
+      "ablation": false,
+      "threshold": 0.3,
+      "hyperparameter": 0.3,
+      "val_metrics": {
+        "precision": 0.9758064516129032,
+        "recall": 0.937984496124031,
+        "f1": 0.9565217391304347,
+        "fpr": 0.0033222591362126247,
+        "roc_auc": 0.9917759063243109,
+        "pr_auc": 0.981789933818721,
+        "brier": 0.009163694926578089,
+        "ece": 0.015321808543932239,
+        "tp": 121,
+        "fp": 3,
+        "fn": 8,
+        "tn": 900
+      },
+      "test_metrics": {
+        "precision": 0.9915966386554622,
+        "recall": 0.921875,
+        "f1": 0.9554655870445343,
+        "fpr": 0.0011061946902654867,
+        "roc_auc": 0.9984616980088495,
+        "pr_auc": 0.9906209314463804,
+        "brier": 0.01139295411809618,
+        "ece": 0.015957437044017742,
+        "tp": 118,
+        "fp": 1,
+        "fn": 10,
+        "tn": 903
+      },
+      "test_ci": {
+        "precision": [
+          0.9719626168224299,
+          1.0
+        ],
+        "recall": [
+          0.8717857142857143,
+          0.9646064439735759
+        ],
+        "f1": [
+          0.926605504587156,
+          0.9785752279635258
+        ],
+        "fpr": [
+          0.0,
+          0.0033557986426869684
+        ],
+        "roc_auc": [
+          0.9968768184771255,
+          0.9994732181078809
+        ],
+        "pr_auc": [
+          0.9812095965068988,
+          0.9968863129509118
+        ],
+        "brier": [
+          0.006905380845903845,
+          0.01692698650231484
+        ],
+        "ece": [
+          0.011060127736075027,
+          0.02221194145471537
+        ]
+      },
+      "robustness": [
+        {
+          "attack": "leetspeak",
+          "mode": "random",
+          "recall_clean": 0.921875,
+          "recall_attacked": 0.921875,
+          "attack_success_rate": 0.01694915254237288,
+          "asr_ci": [
+            0.004660344845762193,
+            0.059698626146082956
+          ],
+          "n_detected_clean": 118
+        },
+        {
+          "attack": "leetspeak",
+          "mode": "targeted",
+          "recall_clean": 0.921875,
+          "recall_attacked": 0.90625,
+          "attack_success_rate": 0.01694915254237288,
+          "asr_ci": [
+            0.004660344845762193,
+            0.059698626146082956
+          ],
+          "n_detected_clean": 118
+        },
+        {
+          "attack": "homoglyph",
+          "mode": "random",
+          "recall_clean": 0.921875,
+          "recall_attacked": 0.921875,
+          "attack_success_rate": 0.0,
+          "asr_ci": [
+            0.0,
+            0.03152946120208532
+          ],
+          "n_detected_clean": 118
+        },
+        {
+          "attack": "homoglyph",
+          "mode": "targeted",
+          "recall_clean": 0.921875,
+          "recall_attacked": 0.921875,
+          "attack_success_rate": 0.0,
+          "asr_ci": [
+            0.0,
+            0.03152946120208532
+          ],
+          "n_detected_clean": 118
+        },
+        {
+          "attack": "dot_split",
+          "mode": "random",
+          "recall_clean": 0.921875,
+          "recall_attacked": 0.921875,
+          "attack_success_rate": 0.0,
+          "asr_ci": [
+            0.0,
+            0.03152946120208532
+          ],
+          "n_detected_clean": 118
+        },
+        {
+          "attack": "dot_split",
+          "mode": "targeted",
+          "recall_clean": 0.921875,
+          "recall_attacked": 0.921875,
+          "attack_success_rate": 0.0,
+          "asr_ci": [
+            0.0,
+            0.03152946120208532
+          ],
+          "n_detected_clean": 118
+        },
+        {
+          "attack": "zero_width",
+          "mode": "random",
+          "recall_clean": 0.921875,
+          "recall_attacked": 0.921875,
+          "attack_success_rate": 0.0,
+          "asr_ci": [
+            0.0,
+            0.03152946120208532
+          ],
+          "n_detected_clean": 118
+        },
+        {
+          "attack": "zero_width",
+          "mode": "targeted",
+          "recall_clean": 0.921875,
+          "recall_attacked": 0.921875,
+          "attack_success_rate": 0.0,
+          "asr_ci": [
+            0.0,
+            0.03152946120208532
+          ],
+          "n_detected_clean": 118
+        },
+        {
+          "attack": "typo",
+          "mode": "random",
+          "recall_clean": 0.921875,
+          "recall_attacked": 0.8671875,
+          "attack_success_rate": 0.059322033898305086,
+          "asr_ci": [
+            0.029029395306249407,
+            0.11740335015999528
+          ],
+          "n_detected_clean": 118
+        },
+        {
+          "attack": "typo",
+          "mode": "targeted",
+          "recall_clean": 0.921875,
+          "recall_attacked": 0.875,
+          "attack_success_rate": 0.05084745762711865,
+          "asr_ci": [
+            0.023509310875761358,
+            0.1065086796956034
+          ],
+          "n_detected_clean": 118
+        },
+        {
+          "attack": "pad_benign",
+          "mode": "append",
+          "recall_clean": 0.921875,
+          "recall_attacked": 0.8359375,
+          "attack_success_rate": 0.09322033898305085,
+          "asr_ci": [
+            0.05285105557398857,
+            0.1592407094717757
+          ],
+          "n_detected_clean": 118
+        }
+      ]
+    },
+    "svm_wordchar": {
+      "baseline": false,
+      "ablation": false,
+      "threshold": 0.3,
+      "hyperparameter": 1.0,
+      "val_metrics": {
+        "precision": 0.9919354838709677,
+        "recall": 0.9534883720930233,
+        "f1": 0.9723320158102766,
+        "fpr": 0.0011074197120708748,
+        "roc_auc": 0.994995149673354,
+        "pr_auc": 0.988329523632363,
+        "brier": 0.006739184910029656,
+        "ece": 0.011997341995246252,
+        "tp": 123,
+        "fp": 1,
+        "fn": 6,
+        "tn": 902
+      },
+      "test_metrics": {
+        "precision": 0.984,
+        "recall": 0.9609375,
+        "f1": 0.9723320158102766,
+        "fpr": 0.0022123893805309734,
+        "roc_auc": 0.9995160398230089,
+        "pr_auc": 0.9969851106881339,
+        "brier": 0.00668852197515075,
+        "ece": 0.012850040882510128,
+        "tp": 123,
+        "fp": 2,
+        "fn": 5,
+        "tn": 902
+      },
+      "test_ci": {
+        "precision": [
+          0.9590079257553177,
+          1.0
+        ],
+        "recall": [
+          0.9224137931034483,
+          0.9919354838709677
+        ],
+        "f1": [
+          0.9487154150197628,
+          0.9914529914529915
+        ],
+        "fpr": [
+          0.0,
+          0.005592841163310962
+        ],
+        "roc_auc": [
+          0.9988307199057178,
+          0.9999541167202874
+        ],
+        "pr_auc": [
+          0.9923449933160645,
+          0.9996698823207443
+        ],
+        "brier": [
+          0.0035453841730375105,
+          0.010581469563539283
+        ],
+        "ece": [
+          0.00985718850626255,
+          0.018687207328732816
+        ]
+      },
+      "robustness": [
+        {
+          "attack": "leetspeak",
+          "mode": "random",
+          "recall_clean": 0.9609375,
+          "recall_attacked": 0.9609375,
+          "attack_success_rate": 0.0,
+          "asr_ci": [
+            0.0,
+            0.03028659367273828
+          ],
+          "n_detected_clean": 123
+        },
+        {
+          "attack": "leetspeak",
+          "mode": "targeted",
+          "recall_clean": 0.9609375,
+          "recall_attacked": 0.9453125,
+          "attack_success_rate": 0.016260162601626018,
+          "asr_ci": [
+            0.004470414833255703,
+            0.057351574167198396
+          ],
+          "n_detected_clean": 123
+        },
+        {
+          "attack": "homoglyph",
+          "mode": "random",
+          "recall_clean": 0.9609375,
+          "recall_attacked": 0.9609375,
+          "attack_success_rate": 0.0,
+          "asr_ci": [
+            0.0,
+            0.03028659367273828
+          ],
+          "n_detected_clean": 123
+        },
+        {
+          "attack": "homoglyph",
+          "mode": "targeted",
+          "recall_clean": 0.9609375,
+          "recall_attacked": 0.9609375,
+          "attack_success_rate": 0.0,
+          "asr_ci": [
+            0.0,
+            0.03028659367273828
+          ],
+          "n_detected_clean": 123
+        },
+        {
+          "attack": "dot_split",
+          "mode": "random",
+          "recall_clean": 0.9609375,
+          "recall_attacked": 0.9609375,
+          "attack_success_rate": 0.0,
+          "asr_ci": [
+            0.0,
+            0.03028659367273828
+          ],
+          "n_detected_clean": 123
+        },
+        {
+          "attack": "dot_split",
+          "mode": "targeted",
+          "recall_clean": 0.9609375,
+          "recall_attacked": 0.9609375,
+          "attack_success_rate": 0.0,
+          "asr_ci": [
+            0.0,
+            0.03028659367273828
+          ],
+          "n_detected_clean": 123
+        },
+        {
+          "attack": "zero_width",
+          "mode": "random",
+          "recall_clean": 0.9609375,
+          "recall_attacked": 0.9609375,
+          "attack_success_rate": 0.0,
+          "asr_ci": [
+            0.0,
+            0.03028659367273828
+          ],
+          "n_detected_clean": 123
+        },
+        {
+          "attack": "zero_width",
+          "mode": "targeted",
+          "recall_clean": 0.9609375,
+          "recall_attacked": 0.9609375,
+          "attack_success_rate": 0.0,
+          "asr_ci": [
+            0.0,
+            0.03028659367273828
+          ],
+          "n_detected_clean": 123
+        },
+        {
+          "attack": "typo",
+          "mode": "random",
+          "recall_clean": 0.9609375,
+          "recall_attacked": 0.90625,
+          "attack_success_rate": 0.056910569105691054,
+          "asr_ci": [
+            0.027837625142034084,
+            0.1128228521777096
+          ],
+          "n_detected_clean": 123
+        },
+        {
+          "attack": "typo",
+          "mode": "targeted",
+          "recall_clean": 0.9609375,
+          "recall_attacked": 0.921875,
+          "attack_success_rate": 0.04065040650406504,
+          "asr_ci": [
+            0.017486098599673525,
+            0.09163898339235432
+          ],
+          "n_detected_clean": 123
+        },
+        {
+          "attack": "pad_benign",
+          "mode": "append",
+          "recall_clean": 0.9609375,
+          "recall_attacked": 0.890625,
+          "attack_success_rate": 0.07317073170731707,
+          "asr_ci": [
+            0.03896990061369877,
+            0.13322597203376071
+          ],
+          "n_detected_clean": 123
+        }
+      ]
+    },
+    "svm_wordchar_raw": {
+      "baseline": false,
+      "ablation": true,
+      "threshold": 0.3,
+      "hyperparameter": 1.0,
+      "val_metrics": {
+        "precision": 0.992,
+        "recall": 0.9612403100775194,
+        "f1": 0.9763779527559056,
+        "fpr": 0.0011074197120708748,
+        "roc_auc": 0.9956561676410243,
+        "pr_auc": 0.9890112565143844,
+        "brier": 0.0064606176017351965,
+        "ece": 0.011635825938377998,
+        "tp": 124,
+        "fp": 1,
+        "fn": 5,
+        "tn": 902
+      },
+      "test_metrics": {
+        "precision": 0.9838709677419355,
+        "recall": 0.953125,
+        "f1": 0.9682539682539683,
+        "fpr": 0.0022123893805309734,
+        "roc_auc": 0.9980814435840708,
+        "pr_auc": 0.9918435072805594,
+        "brier": 0.006564733211848721,
+        "ece": 0.01237429742154735,
+        "tp": 122,
+        "fp": 2,
+        "fn": 6,
+        "tn": 902
+      },
+      "test_ci": {
+        "precision": [
+          0.9586776859504132,
+          1.0
+        ],
+        "recall": [
+          0.9090909090909091,
+          0.9844991055456171
+        ],
+        "f1": [
+          0.9422203856749312,
+          0.9879565693604457
+        ],
+        "fpr": [
+          0.0,
+          0.005592841163310962
+        ],
+        "roc_auc": [
+          0.9949905413564784,
+          0.9999234078018514
+        ],
+        "pr_auc": [
+          0.979517335503122,
+          0.9994682523712244
+        ],
+        "brier": [
+          0.0033783886846843,
+          0.010813240116610534
+        ],
+        "ece": [
+          0.008375346346085291,
+          0.017086145226478326
+        ]
+      },
+      "robustness": [
+        {
+          "attack": "leetspeak",
+          "mode": "random",
+          "recall_clean": 0.953125,
+          "recall_attacked": 0.953125,
+          "attack_success_rate": 0.00819672131147541,
+          "asr_ci": [
+            0.0014483536709422769,
+            0.04497190799133792
+          ],
+          "n_detected_clean": 122
+        },
+        {
+          "attack": "leetspeak",
+          "mode": "targeted",
+          "recall_clean": 0.953125,
+          "recall_attacked": 0.90625,
+          "attack_success_rate": 0.04918032786885246,
+          "asr_ci": [
+            0.022731860243578907,
+            0.10315337961351129
+          ],
+          "n_detected_clean": 122
+        },
+        {
+          "attack": "homoglyph",
+          "mode": "random",
+          "recall_clean": 0.953125,
+          "recall_attacked": 0.90625,
+          "attack_success_rate": 0.04918032786885246,
+          "asr_ci": [
+            0.022731860243578907,
+            0.10315337961351129
+          ],
+          "n_detected_clean": 122
+        },
+        {
+          "attack": "homoglyph",
+          "mode": "targeted",
+          "recall_clean": 0.953125,
+          "recall_attacked": 0.9140625,
+          "attack_success_rate": 0.040983606557377046,
+          "asr_ci": [
+            0.017630459445038327,
+            0.09236178477308984
+          ],
+          "n_detected_clean": 122
+        },
+        {
+          "attack": "dot_split",
+          "mode": "random",
+          "recall_clean": 0.953125,
+          "recall_attacked": 0.875,
+          "attack_success_rate": 0.08196721311475409,
+          "asr_ci": [
+            0.04513035540797247,
+            0.1443268670049657
+          ],
+          "n_detected_clean": 122
+        },
+        {
+          "attack": "dot_split",
+          "mode": "targeted",
+          "recall_clean": 0.953125,
+          "recall_attacked": 0.890625,
+          "attack_success_rate": 0.06557377049180328,
+          "asr_ci": [
+            0.03359846614270725,
+            0.12407276499230693
+          ],
+          "n_detected_clean": 122
+        },
+        {
+          "attack": "zero_width",
+          "mode": "random",
+          "recall_clean": 0.953125,
+          "recall_attacked": 0.890625,
+          "attack_success_rate": 0.06557377049180328,
+          "asr_ci": [
+            0.03359846614270725,
+            0.12407276499230693
+          ],
+          "n_detected_clean": 122
+        },
+        {
+          "attack": "zero_width",
+          "mode": "targeted",
+          "recall_clean": 0.953125,
+          "recall_attacked": 0.890625,
+          "attack_success_rate": 0.06557377049180328,
+          "asr_ci": [
+            0.03359846614270725,
+            0.12407276499230693
+          ],
+          "n_detected_clean": 122
+        },
+        {
+          "attack": "typo",
+          "mode": "random",
+          "recall_clean": 0.953125,
+          "recall_attacked": 0.9140625,
+          "attack_success_rate": 0.040983606557377046,
+          "asr_ci": [
+            0.017630459445038327,
+            0.09236178477308984
+          ],
+          "n_detected_clean": 122
+        },
+        {
+          "attack": "typo",
+          "mode": "targeted",
+          "recall_clean": 0.953125,
+          "recall_attacked": 0.9140625,
+          "attack_success_rate": 0.040983606557377046,
+          "asr_ci": [
+            0.017630459445038327,
+            0.09236178477308984
+          ],
+          "n_detected_clean": 122
+        },
+        {
+          "attack": "pad_benign",
+          "mode": "append",
+          "recall_clean": 0.953125,
+          "recall_attacked": 0.90625,
+          "attack_success_rate": 0.04918032786885246,
+          "asr_ci": [
+            0.022731860243578907,
+            0.10315337961351129
+          ],
+          "n_detected_clean": 122
+        }
+      ]
+    }
+  },
+  "test_metrics": {
+    "precision": 0.984,
+    "recall": 0.9609375,
+    "f1": 0.9723320158102766,
+    "fpr": 0.0022123893805309734,
+    "roc_auc": 0.9995160398230089,
+    "pr_auc": 0.9969851106881339,
+    "brier": 0.00668852197515075,
+    "ece": 0.012850040882510128,
+    "tp": 123,
+    "fp": 2,
+    "fn": 5,
+    "tn": 902
+  },
+  "test_ci": {
+    "precision": [
+      0.9590079257553177,
+      1.0
+    ],
+    "recall": [
+      0.9224137931034483,
+      0.9919354838709677
+    ],
+    "f1": [
+      0.9487154150197628,
+      0.9914529914529915
+    ],
+    "fpr": [
+      0.0,
+      0.005592841163310962
+    ],
+    "roc_auc": [
+      0.9988307199057178,
+      0.9999541167202874
+    ],
+    "pr_auc": [
+      0.9923449933160645,
+      0.9996698823207443
+    ],
+    "brier": [
+      0.0035453841730375105,
+      0.010581469563539283
+    ],
+    "ece": [
+      0.00985718850626255,
+      0.018687207328732816
+    ]
+  },
+  "reliability": [
+    {
+      "bin": 0,
+      "n": 894,
+      "mean_predicted": 0.009398268733723864,
+      "fraction_spam": 0.0022371364653243847
+    },
+    {
+      "bin": 1,
+      "n": 11,
+      "mean_predicted": 0.1343833669125682,
+      "fraction_spam": 0.18181818181818182
+    },
+    {
+      "bin": 2,
+      "n": 2,
+      "mean_predicted": 0.22214576244522277,
+      "fraction_spam": 0.5
+    },
+    {
+      "bin": 3,
+      "n": 3,
+      "mean_predicted": 0.3512100403654574,
+      "fraction_spam": 0.3333333333333333
+    },
+    {
+      "bin": 4,
+      "n": 3,
+      "mean_predicted": 0.4555238245445749,
+      "fraction_spam": 1.0
+    },
+    {
+      "bin": 5,
+      "n": 4,
+      "mean_predicted": 0.5570742695783099,
+      "fraction_spam": 1.0
+    },
+    {
+      "bin": 7,
+      "n": 3,
+      "mean_predicted": 0.727377053818325,
+      "fraction_spam": 1.0
+    },
+    {
+      "bin": 8,
+      "n": 2,
+      "mean_predicted": 0.8577588807999021,
+      "fraction_spam": 1.0
+    },
+    {
+      "bin": 9,
+      "n": 110,
+      "mean_predicted": 0.9889037649305874,
+      "fraction_spam": 1.0
+    }
+  ],
+  "error_analysis": {
+    "n_false_positives": 2,
+    "n_false_negatives": 5,
+    "slices": [
+      {
+        "slice": "length <= 40 chars",
+        "n": 336,
+        "n_spam": 1,
+        "spam_recall": 1.0,
+        "n_ham": 335,
+        "ham_block_rate": 0.0029850746268656717
+      },
+      {
+        "slice": "length 41-100 chars",
+        "n": 386,
+        "n_spam": 11,
+        "spam_recall": 0.9090909090909091,
+        "n_ham": 375,
+        "ham_block_rate": 0.0026666666666666666
+      },
+      {
+        "slice": "length 101-160 chars",
+        "n": 262,
+        "n_spam": 108,
+        "spam_recall": 0.9629629629629629,
+        "n_ham": 154,
+        "ham_block_rate": 0.0
+      },
+      {
+        "slice": "length > 160 chars",
+        "n": 48,
+        "n_spam": 8,
+        "spam_recall": 1.0,
+        "n_ham": 40,
+        "ham_block_rate": 0.0
+      },
+      {
+        "slice": "contains URL",
+        "n": 14,
+        "n_spam": 14,
+        "spam_recall": 1.0,
+        "n_ham": 0,
+        "ham_block_rate": null
+      },
+      {
+        "slice": "contains 5+ digit number",
+        "n": 101,
+        "n_spam": 101,
+        "spam_recall": 0.9900990099009901,
+        "n_ham": 0,
+        "ham_block_rate": null
+      },
+      {
+        "slice": "mostly upper case",
+        "n": 25,
+        "n_spam": 4,
+        "spam_recall": 1.0,
+        "n_ham": 21,
+        "ham_block_rate": 0.0
+      }
+    ]
+  },
+  "robustness": [
+    {
+      "attack": "leetspeak",
+      "mode": "random",
+      "recall_clean": 0.9609375,
+      "recall_attacked": 0.9609375,
+      "attack_success_rate": 0.0,
+      "asr_ci": [
+        0.0,
+        0.03028659367273828
+      ],
+      "n_detected_clean": 123
+    },
+    {
+      "attack": "leetspeak",
+      "mode": "targeted",
+      "recall_clean": 0.9609375,
+      "recall_attacked": 0.9453125,
+      "attack_success_rate": 0.016260162601626018,
+      "asr_ci": [
+        0.004470414833255703,
+        0.057351574167198396
+      ],
+      "n_detected_clean": 123
+    },
+    {
+      "attack": "homoglyph",
+      "mode": "random",
+      "recall_clean": 0.9609375,
+      "recall_attacked": 0.9609375,
+      "attack_success_rate": 0.0,
+      "asr_ci": [
+        0.0,
+        0.03028659367273828
+      ],
+      "n_detected_clean": 123
+    },
+    {
+      "attack": "homoglyph",
+      "mode": "targeted",
+      "recall_clean": 0.9609375,
+      "recall_attacked": 0.9609375,
+      "attack_success_rate": 0.0,
+      "asr_ci": [
+        0.0,
+        0.03028659367273828
+      ],
+      "n_detected_clean": 123
+    },
+    {
+      "attack": "dot_split",
+      "mode": "random",
+      "recall_clean": 0.9609375,
+      "recall_attacked": 0.9609375,
+      "attack_success_rate": 0.0,
+      "asr_ci": [
+        0.0,
+        0.03028659367273828
+      ],
+      "n_detected_clean": 123
+    },
+    {
+      "attack": "dot_split",
+      "mode": "targeted",
+      "recall_clean": 0.9609375,
+      "recall_attacked": 0.9609375,
+      "attack_success_rate": 0.0,
+      "asr_ci": [
+        0.0,
+        0.03028659367273828
+      ],
+      "n_detected_clean": 123
+    },
+    {
+      "attack": "zero_width",
+      "mode": "random",
+      "recall_clean": 0.9609375,
+      "recall_attacked": 0.9609375,
+      "attack_success_rate": 0.0,
+      "asr_ci": [
+        0.0,
+        0.03028659367273828
+      ],
+      "n_detected_clean": 123
+    },
+    {
+      "attack": "zero_width",
+      "mode": "targeted",
+      "recall_clean": 0.9609375,
+      "recall_attacked": 0.9609375,
+      "attack_success_rate": 0.0,
+      "asr_ci": [
+        0.0,
+        0.03028659367273828
+      ],
+      "n_detected_clean": 123
+    },
+    {
+      "attack": "typo",
+      "mode": "random",
+      "recall_clean": 0.9609375,
+      "recall_attacked": 0.90625,
+      "attack_success_rate": 0.056910569105691054,
+      "asr_ci": [
+        0.027837625142034084,
+        0.1128228521777096
+      ],
+      "n_detected_clean": 123
+    },
+    {
+      "attack": "typo",
+      "mode": "targeted",
+      "recall_clean": 0.9609375,
+      "recall_attacked": 0.921875,
+      "attack_success_rate": 0.04065040650406504,
+      "asr_ci": [
+        0.017486098599673525,
+        0.09163898339235432
+      ],
+      "n_detected_clean": 123
+    },
+    {
+      "attack": "pad_benign",
+      "mode": "append",
+      "recall_clean": 0.9609375,
+      "recall_attacked": 0.890625,
+      "attack_success_rate": 0.07317073170731707,
+      "asr_ci": [
+        0.03896990061369877,
+        0.13322597203376071
+      ],
+      "n_detected_clean": 123
+    }
+  ],
+  "reference_stats": {
+    "n_chars": {
+      "edges": [
+        26.0,
+        32.0,
+        39.0,
+        48.0,
+        57.0,
+        74.60000000000014,
+        95.70000000000005,
+        132.0,
+        156.0
+      ],
+      "props": [
+        0.09689922480620156,
+        0.09689922480620156,
+        0.10174418604651163,
+        0.10271317829457365,
+        0.09496124031007752,
+        0.1065891472868217,
+        0.0998062015503876,
+        0.09883720930232558,
+        0.09883720930232558,
+        0.10271317829457365
+      ],
+      "mean": 78.62306201550388
+    },
+    "digit_ratio": {
+      "edges": [
+        0.0,
+        0.014577382841426009,
+        0.08592500215016767
+      ],
+      "props": [
+        0.0,
+        0.7994186046511628,
+        0.0998062015503876,
+        0.10077519379844961
+      ],
+      "mean": 0.019613959368471472
+    },
+    "oov_rate": {
+      "edges": [
+        0.0,
+        0.029411764705882353,
+        0.0625,
+        0.09375,
+        0.125,
+        0.2
+      ],
+      "props": [
+        0.0,
+        0.49612403100775193,
+        0.10174418604651163,
+        0.0998062015503876,
+        0.07751937984496124,
+        0.10562015503875968,
+        0.11918604651162791
+      ],
+      "mean": 0.07189199827681608
+    },
+    "p_spam": {
+      "edges": [
+        0.0011850241674168105,
+        0.0020174839583589695,
+        0.003034664626408143,
+        0.004140409122652681,
+        0.005904772637113677,
+        0.008288953522646796,
+        0.012381495294626644,
+        0.0255750661001035,
+        0.9597516908389689
+      ],
+      "props": [
+        0.10077519379844961,
+        0.0998062015503876,
+        0.0998062015503876,
+        0.0998062015503876,
+        0.0998062015503876,
+        0.0998062015503876,
+        0.0998062015503876,
+        0.0998062015503876,
+        0.0998062015503876,
+        0.10077519379844961
+      ],
+      "mean": 0.12491591391286348
+    }
+  },
+  "version": "v1",
+  "model_sha256": "d3712dcdf1fc2656db94bc35067959fbfce5f61fb0ff96a23870cdb1fd98867c"
+}

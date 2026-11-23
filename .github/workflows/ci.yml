@@ -1,0 +1,115 @@
+name: ci-cd
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  lint:
+    name: 1. Lint (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip }
+      - run: pip install ruff==0.8.1
+      - run: ruff check . && ruff format --check .
+
+  test:
+    name: 2. Unit tests + coverage >= 70% + Streamlit AppTest
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip }
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -m "not latency" --cov=spamshield --cov-report=xml --cov-fail-under=70
+      - uses: actions/upload-artifact@v4
+        with: { name: coverage, path: coverage.xml }
+
+  model-gates:
+    name: 3. Model gates (artefact integrity, metrics, leakage)
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip }
+      - run: pip install -r requirements.txt
+      - run: python scripts/check_gates.py
+        env: { PYTHONPATH: src }
+
+  latency:
+    name: 4. Latency budget (p95 < 100 ms, pytest-benchmark)
+    needs: model-gates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip }
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -m latency --benchmark-json=benchmark.json
+        env: { SPAMSHIELD_REQUIRE_ARTEFACT: "1" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: benchmark, path: benchmark.json }
+
+  build:
+    name: 5. Build image + container smoke test
+    needs: latency
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t sms-spam-shield:${{ github.sha }} .
+      - name: Run container and check health
+        run: |
+          docker run -d --name app -p 8501:8501 sms-spam-shield:${{ github.sha }}
+          for i in $(seq 1 30); do
+            curl -fsS http://localhost:8501/_stcore/health && exit 0
+            sleep 2
+          done
+          docker logs app; exit 1
+
+  deploy-track-a:
+    name: 6a. Deploy Track A (Streamlit Community Cloud) + smoke test
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: track-a
+    steps:
+      - uses: actions/checkout@v4
+      - name: Smoke-test the live app (Community Cloud redeploys automatically on push)
+        if: vars.TRACK_A_URL != ''
+        run: python scripts/smoke_url.py "${{ vars.TRACK_A_URL }}"
+
+  deploy-track-b:
+    name: 6b. Deploy Track B (Huawei Cloud SWR + CCE)
+    needs: build
+    if: github.ref == 'refs/heads/main' && vars.TRACK_B_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: track-b
+    env:
+      REGION: ${{ vars.HUAWEI_REGION }}          # e.g. ap-southeast-1
+      ORG: ${{ vars.SWR_ORGANIZATION }}
+      IMAGE: swr.${{ vars.HUAWEI_REGION }}.myhuaweicloud.com/${{ vars.SWR_ORGANIZATION }}/sms-spam-shield:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Log in to SWR (temporary login command derived from AK/SK)
+        run: |
+          HASH=$(printf "%s" "${{ secrets.HUAWEI_AK }}" | openssl dgst -binary -sha256 -hmac "${{ secrets.HUAWEI_SK }}" | od -An -vtx1 | tr -d ' \n')
+          echo "$HASH" | docker login -u "${REGION}@${{ secrets.HUAWEI_AK }}" --password-stdin "swr.${REGION}.myhuaweicloud.com"
+      - run: docker build -t "$IMAGE" . && docker push "$IMAGE"
+      - name: Roll out on CCE
+        run: |
+          echo "${{ secrets.CCE_KUBECONFIG_B64 }}" | base64 -d > kubeconfig
+          export KUBECONFIG=$PWD/kubeconfig
+          sed "s|IMAGE_PLACEHOLDER|$IMAGE|" deploy/huawei/k8s.yaml | kubectl apply -f -
+          kubectl rollout status deployment/spamshield --timeout=180s
+      - name: Smoke-test Track B
+        if: vars.TRACK_B_URL != ''
+        run: python scripts/smoke_url.py "${{ vars.TRACK_B_URL }}"
