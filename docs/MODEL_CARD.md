@@ -1,10 +1,10 @@
-# Model card: SMS Spam Shield ML v1
+# Model card: SMS Spam Shield ML v2
 
 ## Model details
 - **Selected variant:** `svm_wordchar` (TF-IDF features + linear SVM), hyper-parameter 1.0, Platt-scaled probabilities, input normalisation (de-obfuscation, URL/phone redaction)
 - **Decision rule:** block when P(spam) >= **0.300**, the lowest threshold whose validation ham-block rate is <= 0.5%
-- **Trained:** 2026-11-22T13:55:52+00:00 | git `unknown` | scikit-learn 1.5.2 | Python 3.12.6
-- **Artefact integrity:** SHA-256 `d3712dcdf1fc2656db94bc35067959fbfce5f61fb0ff96a23870cdb1fd98867c`
+- **Trained:** 2027-01-01T03:50:32+00:00 | git `5ccb11828d00` | scikit-learn 1.5.2 | Python 3.12.16
+- **Artefact integrity:** SHA-256 `fee17089c168d7772b5d3e8ef887a569acdcf5d44dc81e9a8b9c2061c7fde173`
 
 ## Intended use
 Pre-filtering of English SMS for a telecom operator, with a human-reviewable explanation of each decision.
